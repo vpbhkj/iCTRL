@@ -33,6 +33,9 @@ class FastActionHandler {
     func fastTap(x: Double, y: Double) -> ([String: JSONValue]?, JSONRPCError?) {
         lastTouchPoint = CGPoint(x: x, y: y)
         lastTap = (CGPoint(x: x, y: y), Date())
+                let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+        origin.withOffset(CGVector(dx: x, dy: y)).tap()
+        return (["message": .string("Tapped via XCUICoordinate at (\(x), \(y))")], nil)
         let eventRecord = XCSynthesizedEventRecord(name: "Fast Tap")
         let point = CGPoint(x: x, y: y)
         let eventPath = XCPointerEventPath(forTouchAt: point, offset: 0.0)
