@@ -1,0 +1,27 @@
+name: build-ipa
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          brew install xcodegen
+          xcodebuild -version
+
+      - name: Build unsigned IPAs
+        run: make ipa UNSIGNED=1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ictrl-unsigned-ipa
+          path: |
+            release/*.ipa
+            *.ipa
+          if-no-files-found: warn
